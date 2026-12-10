@@ -1,0 +1,7 @@
+record_id,project_id,meeting_type,year,block,use_type,unmanned,recorder,n_pairs
+Rd9e2d6,Pd9e2d6,consultation,2023,桜町,簡易宿所,1,developer,7
+R09eb67,P09eb67,consultation,2022,梅町,共同住宅・マンション,0,developer,6
+R1a0fdc,P1a0fdc,consultation,2019,松町,ホテル・旅館,0,developer,5
+R74611b,P74611b,consultation,2021,竹町,戸建住宅,0,developer,3
+R5bc601,P5bc601,consultation,2024,桜町,簡易宿所,1,developer,4
+Rd43c0c,Pd43c0c,consultation,2022,梅町,事務所・店舗,0,developer,4

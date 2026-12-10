@@ -1,0 +1,36 @@
+file,field,type,description,published
+records.csv,record_id,string,Identifier of one report/meeting record. Assigned from the file name hash by parse_form2.py or taken from the ledger.,no
+records.csv,project_id,string,Identifier grouping several records of the same building project.,no
+records.csv,meeting_type,enum,consultation | briefing | hearing_report,no
+records.csv,year,integer,Year of the meeting. Month and day are never stored.,aggregated (min/max only)
+records.csv,block,string,Block (cho) name taken from the site address. The only location field.,"yes (evidence chips, town list)"
+records.csv,use_type,enum,"One of the eight use types (see code_rules.USE_TYPE_KEYWORDS); guessed from the project outline, overridable by ledger.",yes
+records.csv,unmanned,0/1,"Lodging operated without on-site staff, from the outline text.",yes (count per topic)
+records.csv,recorder,enum,developer (Form 2) | council | city,no
+records.csv,n_pairs,integer,Number of opinion/response pairs read from the report.,aggregated
+pairs.csv,record_id,string,Link to records.csv.,no
+pairs.csv,pair_no,integer,Row number in the Form 2 opinion/response table.,no
+pairs.csv,opinion,text,Opinion as written in the report. Never published.,no
+pairs.csv,response,text,Developer's response as written. Never published.,no
+pairs.csv,opinion_side,enum,"residents | council | unknown. Form 2 does not distinguish, so 'unknown'; verbatim minutes can fill it.",no
+pairs.csv,is_request,0/1,Opinion phrased as a request (code_rules.REQUEST_PATTERNS).,aggregated (req)
+pairs.csv,response_type,enum,accepted | deferred | declined | counter_request | answer_only | none (code_rules.RESPONSE_RULES; remarks override to deferred).,aggregated (yes/hold/no)
+pairs.csv,deferred_by_remarks,0/1,Pair number listed as under consideration in the report's remarks.,no
+pairs_coded.csv,topic,string,Controlled-vocabulary topic assigned by map_topics.py from the opinion text.,yes
+pairs_coded.csv,category,string,Topic category (from topics.csv).,yes (counts per use type)
+pairs_coded.csv,clauses,string,"Guideline clause ids inherited from the topic, |-separated.",yes
+data/public/topics.csv,topic,string,Topic name shown in the tool (59 in Shutoku).,yes
+data/public/topics.csv,category,string,"One of: 運営体制, 建物, 景観, 工事, 町内会・コミュニティ, その他.",yes
+data/public/topics.csv,keywords,string,|-separated keywords used by map_topics.py and by the tool's search.,yes
+data/public/topics.csv,clauses,string,|-separated guideline clause ids the topic maps to (empty = no clause; a local custom).,yes
+data/public/topics.csv,n_issues / n_records,integer,Shutoku counts (informational; recomputed by build_public_data.py).,yes
+data/public/clauses.csv,"clause_id, group, subgroup, text",string,"Guideline clause (39 in the Shutoku Machizukuri Guidelines 2021), with its chapter and subsection.",yes
+data/public/clauses.csv,applies_to,enum,ALL | STAY (lodging) | APT (apartments).,yes
+data/public/clauses.csv,verified_by,string,"|-separated: which drawing shows compliance (配置図, 立面図, ...) or 運営 (operations, not a drawing).",yes
+data/public/guideline.json,"source, clauses[], docs[], doc_notes[], process[], vision[]",json,"GL: the structured guideline — clauses, the ten documents expected at a consultation, procedural steps and the vision statements.",yes
+data/public/casebook.json,"source, examples[].{cat, lead, items[].{what, where, clause[]}}",json,"CB: realized measures from the Shutoku Townscape Casebook (2023), each with block·use and clause ids. 14 items in 5 categories.",yes
+public_data.json,PUB.meta,json,"pairs (issues), meetings (records), projects, years [min,max], towns [block names].",yes
+public_data.json,PUB.topics[],json,"name, cat, kw[], cl[], n, meetings, req, yes, hold, no, cases[{machi, ft, n}], byft{use: same fields}, unmanned.",yes
+public_data.json,PUB.clauses[],json,"Clause fields + n, meetings, req, yes, hold, no, cases[], byft{}.",yes
+public_data.json,PUB.byft{},json,"Per use type: n, meetings, tc{category: count}, top[[topic, count] x 12].",yes
+public_data.json,"GL, CB",json,Copied unchanged from guideline.json and casebook.json.,yes
